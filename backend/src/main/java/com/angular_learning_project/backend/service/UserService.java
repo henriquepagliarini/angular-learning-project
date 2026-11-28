@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.angular_learning_project.backend.dto.request.AddressRequestDTO;
+import com.angular_learning_project.backend.dto.request.AuthRequestDTO;
 import com.angular_learning_project.backend.dto.request.UserRequestDTO;
 import com.angular_learning_project.backend.dto.response.UserResponseDTO;
 import com.angular_learning_project.backend.model.Address;
@@ -34,6 +35,15 @@ public class UserService {
         User savedUser = userRepository.save(user);
 
         return mapToResponseDTO(savedUser);
+    }
+
+    public UserResponseDTO auth(AuthRequestDTO request) {
+        User user = userRepository.findByEmail(request.email())
+                .orElseThrow(() -> new IllegalArgumentException("Email incorreto."));
+        if (!user.getPassword().equals(request.password())) {
+            throw new IllegalArgumentException("Senha incorreta.");
+        }
+        return mapToResponseDTO(user);
     }
 
     @Transactional
