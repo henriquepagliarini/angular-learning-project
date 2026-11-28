@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.angular/
+.gitignore
+.idea/
+.vscode/
+*.log
+README.md
+Dockerfile

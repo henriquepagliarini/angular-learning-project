@@ -1,0 +1,7 @@
+.gradle/
+build/
+.gitignore
+.idea/
+*.iml
+*.log
+Dockerfile
