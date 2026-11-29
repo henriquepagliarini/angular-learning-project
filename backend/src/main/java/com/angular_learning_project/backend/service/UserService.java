@@ -55,7 +55,7 @@ public class UserService {
         return mapToResponseDTO(user);
     }
 
-    UserResponseDTO mapToResponseDTO(User user) {
+    public UserResponseDTO mapToResponseDTO(User user) {
         AddressRequestDTO address = null;
 
         if (user.getAddress() != null) {
