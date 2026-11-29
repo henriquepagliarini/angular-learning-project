@@ -1,5 +1,6 @@
 package com.angular_learning_project.backend.service;
 
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -19,6 +20,7 @@ import lombok.RequiredArgsConstructor;
 public class AuthService {
     private final UserRepository userRepository;
     private final UserService userService;
+    private final PasswordEncoder passwordEncoder;
 
     @Transactional
     public AuthResponseDTO register(RegisterRequestDTO request) {
@@ -28,7 +30,7 @@ public class AuthService {
 
         User newUser = new User();
         newUser.setEmail(request.email());
-        newUser.setPassword(request.password());
+        newUser.setPassword(passwordEncoder.encode(request.password()));
 
         User savedUser = userRepository.save(newUser);
         UserResponseDTO userDto = userService.mapToResponseDTO(savedUser);
@@ -39,7 +41,7 @@ public class AuthService {
         User user = userRepository.findByEmail(request.email())
                 .orElseThrow(() -> new InvalidCredentialsException("Email incorreto."));
 
-        if (!user.getPassword().equals(request.password())) {
+        if (!passwordEncoder.matches(request.password(), user.getPassword())) {
             throw new InvalidCredentialsException("Senha incorreta.");
         }
 
