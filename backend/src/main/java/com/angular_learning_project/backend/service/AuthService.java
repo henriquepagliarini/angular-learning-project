@@ -32,7 +32,7 @@ public class AuthService {
         User newUser = new User();
         newUser.setEmail(request.email());
         newUser.setPassword(passwordEncoder.encode(request.password()));
-
+        newUser.setNickname(generateDefaultNickname(request.email()));
         User savedUser = userRepository.save(newUser);
         UserResponseDTO userDto = userService.mapToResponseDTO(savedUser);
         String token = jwtService.generateToken(savedUser);
@@ -50,5 +50,10 @@ public class AuthService {
         UserResponseDTO userDto = userService.mapToResponseDTO(user);
         String token = jwtService.generateToken(user);
         return new AuthResult(userDto, token);
+    }
+
+    private String generateDefaultNickname(String email) {
+        String prefix = email.split("@")[0];
+        return prefix.length() > 30 ? prefix.substring(0, 30) : prefix;
     }
 }

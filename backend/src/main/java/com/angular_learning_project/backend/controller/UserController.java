@@ -3,33 +3,22 @@ package com.angular_learning_project.backend.controller;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.angular_learning_project.backend.dto.request.AddressRequestDTO;
 import com.angular_learning_project.backend.dto.response.UserResponseDTO;
 import com.angular_learning_project.backend.service.UserService;
 
-import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 @RequestMapping("/api/users")
 @RequiredArgsConstructor
 public class UserController {
     private final UserService userService;
-
-    @PutMapping("/{id}/address")
-    public ResponseEntity<UserResponseDTO> updateAddress(@PathVariable Long id,
-            @Valid @RequestBody AddressRequestDTO dto) {
-        UserResponseDTO response = userService.updateAddress(id, dto);
-        return ResponseEntity.ok(response);
-    }
 
     @GetMapping
     public ResponseEntity<List<UserResponseDTO>> getAllUsers() {
