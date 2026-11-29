@@ -22,7 +22,7 @@ services:
       - "8080:8080"
     volumes:
       - ./backend:/app
-      - gradle_cache:/root/.gradle   # Evita baixar todas as dependências do Gradle de novo
+      - gradle_cache:/root/.gradle
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB}
       SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER}
@@ -38,7 +38,7 @@ services:
       - "4200:4200"
     volumes:
       - ./frontend:/app
-      - /app/node_modules            # Protege a node_modules do container
+      - /app/node_modules
     depends_on:
       - backend
 

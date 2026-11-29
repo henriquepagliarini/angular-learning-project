@@ -37,7 +37,7 @@ public class UserController {
     public ResponseEntity<UserResponseDTO> updateAddress(@PathVariable Long id,
             @Valid @RequestBody AddressRequestDTO dto) {
         UserResponseDTO response = userService.updateAddress(id, dto);
-        return ResponseEntity.status(HttpStatus.OK).body(response);
+        return ResponseEntity.ok(response);
     }
 
     @GetMapping
