@@ -1,6 +1,6 @@
 import { Service, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable, tap } from 'rxjs';
+import { catchError, of, Observable, tap } from 'rxjs';
 
 export interface RegisterRequest {
   email: string;
@@ -26,45 +26,37 @@ export class Auth {
   private apiUrl = 'http://localhost:8080/api/auth';
   private readonly STORAGE_KEY = 'auth_user';
 
-  currentUser = signal<AuthResponse | null>(this.loadUserFromStorage());
+  currentUser = signal<AuthResponse | null>(null);
 
   register(data: RegisterRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/register`, data).pipe(
-      tap((response) => {
-        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(response));
-        this.currentUser.set(response);
-      }),
-    );
+    return this.http
+      .post<AuthResponse>(`${this.apiUrl}/register`, data)
+      .pipe(tap((response) => this.currentUser.set(response)));
   }
 
   login(credentials: LoginRequest): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>(`${this.apiUrl}/login`, credentials).pipe(
-      tap((response) => {
-        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(response));
-        this.currentUser.set(response);
-      }),
-    );
+    return this.http
+      .post<AuthResponse>(`${this.apiUrl}/login`, credentials)
+      .pipe(tap((response) => this.currentUser.set(response)));
   }
 
-  logout(): void {
-    localStorage.removeItem(this.STORAGE_KEY);
-    this.currentUser.set(null);
+  logout(): Observable<void> {
+    return this.http
+      .post<void>(`${this.apiUrl}/logout`, {})
+      .pipe(tap(() => this.currentUser.set(null)));
   }
 
   isLoggedIn(): boolean {
     return this.currentUser() != null;
   }
 
-  private loadUserFromStorage(): AuthResponse | null {
-    const stored = localStorage.getItem(this.STORAGE_KEY);
-
-    if (!stored) return null;
-
-    try {
-      return JSON.parse(stored) as AuthResponse;
-    } catch {
-      localStorage.removeItem(this.STORAGE_KEY);
-      return null;
-    }
+  checkAuth(): Observable<AuthResponse | null> {
+    return this.http.get<AuthResponse>(`${this.apiUrl}/me`).pipe(
+      tap((response) => this.currentUser.set(response)),
+      catchError(() => {
+        this.currentUser.set(null);
+        return of(null);
+      }),
+    );
   }
 }

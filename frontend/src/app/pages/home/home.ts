@@ -15,7 +15,8 @@ export class Home {
   user = computed(() => this.auth.currentUser()?.user);
 
   onLogout() {
-    this.auth.logout();
-    this.router.navigate(['/login']);
+    this.auth.logout().subscribe({
+      next: () => this.router.navigate(['/login']),
+    });
   }
 }
