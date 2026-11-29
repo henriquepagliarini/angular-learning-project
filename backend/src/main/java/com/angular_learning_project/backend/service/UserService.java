@@ -6,7 +6,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.angular_learning_project.backend.dto.request.AddressRequestDTO;
-import com.angular_learning_project.backend.dto.request.UserRequestDTO;
 import com.angular_learning_project.backend.dto.response.UserResponseDTO;
 import com.angular_learning_project.backend.model.Address;
 import com.angular_learning_project.backend.model.User;
@@ -18,22 +17,6 @@ public class UserService {
 
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
-    }
-
-    @Transactional
-    public UserResponseDTO createUser(UserRequestDTO request) {
-        if (userRepository.existsByEmail(request.email())) {
-            throw new IllegalArgumentException("Email já cadastrado no sistema.");
-        }
-
-        User user = new User(
-                request.email(),
-                request.password(),
-                request.name());
-
-        User savedUser = userRepository.save(user);
-
-        return mapToResponseDTO(savedUser);
     }
 
     @Transactional

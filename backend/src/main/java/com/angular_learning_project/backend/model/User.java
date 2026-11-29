@@ -35,8 +35,7 @@ public class User {
     @NonNull
     private String password;
 
-    @Column(nullable = false)
-    @NonNull
+    @Column
     private String name;
 
     @Embedded

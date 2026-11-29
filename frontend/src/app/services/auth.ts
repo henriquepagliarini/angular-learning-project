@@ -2,6 +2,11 @@ import { Service, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 
+export interface RegisterRequest {
+  email: string;
+  password: string;
+}
+
 export interface LoginRequest {
   email: string;
   password: string;
@@ -23,7 +28,16 @@ export class Auth {
 
   currentUser = signal<AuthResponse | null>(this.loadUserFromStorage());
 
-  login(credentials: LoginRequest): Observable<any> {
+  register(data: RegisterRequest): Observable<AuthResponse> {
+    return this.http.post<AuthResponse>(`${this.apiUrl}/register`, data).pipe(
+      tap((response) => {
+        localStorage.setItem(this.STORAGE_KEY, JSON.stringify(response));
+        this.currentUser.set(response);
+      }),
+    );
+  }
+
+  login(credentials: LoginRequest): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.apiUrl}/login`, credentials).pipe(
       tap((response) => {
         localStorage.setItem(this.STORAGE_KEY, JSON.stringify(response));
