@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, computed, inject } from '@angular/core';
+import { Auth } from '../../services/auth';
+import { Router } from '@angular/router';
 
 @Component({
   imports: [],
@@ -6,4 +8,14 @@ import { Component } from '@angular/core';
   styleUrl: './home.css',
   templateUrl: './home.html',
 })
-export class Home {}
+export class Home {
+  private auth = inject(Auth);
+  private router = inject(Router);
+
+  user = computed(() => this.auth.currentUser()?.user);
+
+  onLogout() {
+    this.auth.logout();
+    this.router.navigate(['/login']);
+  }
+}
