@@ -8,6 +8,7 @@ import {
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
+import { ApiError } from '../../interceptors/error-interceptor';
 
 function passwordsMatchValidator(control: AbstractControl): ValidationErrors | null {
   const password = control.get('password')?.value;
@@ -21,14 +22,14 @@ function passwordsMatchValidator(control: AbstractControl): ValidationErrors | n
   templateUrl: './register.html',
 })
 export class Register {
-  private fb = inject(NonNullableFormBuilder);
-  private auth = inject(Auth);
-  private router = inject(Router);
+  private readonly fb = inject(NonNullableFormBuilder);
+  private readonly auth = inject(Auth);
+  private readonly router = inject(Router);
 
-  errorMessage = signal('');
-  isLoading = signal(false);
+  protected readonly errorMessage = signal('');
+  protected readonly isLoading = signal(false);
 
-  registerForm = this.fb.group(
+  protected readonly registerForm = this.fb.group(
     {
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(10)]],
@@ -39,7 +40,7 @@ export class Register {
     },
   );
 
-  onSubmit() {
+  onSubmit(): void {
     if (this.registerForm.invalid) {
       this.registerForm.markAllAsTouched();
       return;
@@ -52,10 +53,11 @@ export class Register {
 
     this.auth.register({ email, password }).subscribe({
       next: () => {
-        this.router.navigate(['/home']);
+        this.isLoading.set(false);
+        this.router.navigate(['/']);
       },
-      error: (err) => {
-        this.errorMessage.set(err.error?.message || 'Não foi possível cadastrar a conta.');
+      error: (err: ApiError) => {
+        this.errorMessage.set(err.message);
         this.isLoading.set(false);
       },
     });

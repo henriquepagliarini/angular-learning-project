@@ -2,6 +2,7 @@ import { Component, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { Auth } from '../../services/auth';
+import { ApiError } from '../../interceptors/error-interceptor';
 
 @Component({
   imports: [FormsModule, RouterLink],
@@ -10,23 +11,22 @@ import { Auth } from '../../services/auth';
   templateUrl: './login.html',
 })
 export class Login {
-  private auth = inject(Auth);
-  private router = inject(Router);
+  private readonly auth = inject(Auth);
+  private readonly router = inject(Router);
 
-  email = '';
-  password = '';
-  errorMessage = signal('');
+  protected email = '';
+  protected password = '';
+  protected errorMessage = signal('');
 
-  onSubmit() {
+  onSubmit(): void {
     this.errorMessage.set('');
 
     this.auth.login({ email: this.email, password: this.password }).subscribe({
-      next: (response) => {
-        console.log('Login realizado com sucesso: ', response);
-        this.router.navigate(['/home']);
+      next: () => {
+        this.router.navigate(['/']);
       },
-      error: (err) => {
-        this.errorMessage.set(err.error?.message || 'Não foi possível fazer login.');
+      error: (err: ApiError) => {
+        this.errorMessage.set(err.message);
       },
     });
   }

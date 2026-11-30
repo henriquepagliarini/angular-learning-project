@@ -12,7 +12,7 @@ export class Home {
   private auth = inject(Auth);
   private router = inject(Router);
 
-  user = computed(() => this.auth.currentUser()?.user);
+  user = computed(() => this.auth.currentUser());
 
   onLogout() {
     this.auth.logout().subscribe({

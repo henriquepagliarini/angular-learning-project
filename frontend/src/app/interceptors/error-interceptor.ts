@@ -16,7 +16,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
       if (err.status === 0) {
         message = 'Não foi possível conectar ao servidor.';
       } else if (err.status === 401) {
-        message = 'Sessão expirada ou não autorizada. Faça login novamente.';
+        message = serverMessage || 'Sessão expirada ou não autorizada. Faça login novamente.';
       } else if (err.status === 403) {
         message = 'Você não tem permissão para realizar esta ação.';
       } else if (err.status === 404) {

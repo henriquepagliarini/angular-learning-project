@@ -13,7 +13,7 @@ export const apiInterceptor: HttpInterceptorFn = (req, next) => {
     url: `${API_BASE_URL}${normalizedPath}`,
     withCredentials: true,
     setHeaders: {
-      Accept: 'applications/json',
+      Accept: 'application/json',
     },
   });
 

@@ -12,32 +12,35 @@ export interface LoginRequest {
   password: string;
 }
 
+export interface User {
+  id: number;
+  email: string;
+  nickname: string;
+  name: string | null;
+  phone: string | null;
+}
+
 export interface AuthResponse {
-  user: {
-    id?: number;
-    name: string;
-    email: string;
-  };
+  user: User;
 }
 
 @Service()
 export class Auth {
-  private http = inject(HttpClient);
-  private apiUrl = 'http://localhost:8080/api/auth';
-  private readonly STORAGE_KEY = 'auth_user';
+  private readonly http = inject(HttpClient);
+  private readonly apiUrl = '/auth';
 
-  currentUser = signal<AuthResponse | null>(null);
+  currentUser = signal<User | null>(null);
 
   register(data: RegisterRequest): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(`${this.apiUrl}/register`, data)
-      .pipe(tap((response) => this.currentUser.set(response)));
+      .pipe(tap((response) => this.currentUser.set(response.user)));
   }
 
   login(credentials: LoginRequest): Observable<AuthResponse> {
     return this.http
       .post<AuthResponse>(`${this.apiUrl}/login`, credentials)
-      .pipe(tap((response) => this.currentUser.set(response)));
+      .pipe(tap((response) => this.currentUser.set(response.user)));
   }
 
   logout(): Observable<void> {
@@ -52,7 +55,7 @@ export class Auth {
 
   checkAuth(): Observable<AuthResponse | null> {
     return this.http.get<AuthResponse>(`${this.apiUrl}/me`).pipe(
-      tap((response) => this.currentUser.set(response)),
+      tap((response) => this.currentUser.set(response.user)),
       catchError(() => {
         this.currentUser.set(null);
         return of(null);
