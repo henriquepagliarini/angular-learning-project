@@ -18,7 +18,6 @@ function passwordsMatchValidator(control: AbstractControl): ValidationErrors | n
 @Component({
   imports: [ReactiveFormsModule, RouterLink],
   selector: 'app-register',
-  styleUrl: './register.css',
   templateUrl: './register.html',
 })
 export class Register {

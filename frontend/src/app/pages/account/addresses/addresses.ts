@@ -7,7 +7,6 @@ import { ApiError } from '../../../interceptors/error-interceptor';
 @Component({
   imports: [ReactiveFormsModule],
   selector: 'app-addresses',
-  styleUrl: './addresses.css',
   templateUrl: './addresses.html',
 })
 export class Addresses implements OnInit {

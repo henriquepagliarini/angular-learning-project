@@ -7,7 +7,6 @@ import { ApiError } from '../../interceptors/error-interceptor';
 @Component({
   imports: [FormsModule, RouterLink],
   selector: 'app-login',
-  styleUrl: './login.css',
   templateUrl: './login.html',
 })
 export class Login {
