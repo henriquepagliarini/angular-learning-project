@@ -1,0 +1,23 @@
+<header class="flex items-center justify-between border-b border-gray-200 bg-white px-8 py-4">
+    <a routerLink="/" class="text-xl font-bold text-gray-900">Minha Loja</a>
+
+    <nav class="flex items-center gap-4">
+        @if (auth.currentUser(); as user) {
+            <a routerLink="/account" class="font-medium text-gray-700 hover:text-gray-900">Olá, {{user.email}}</a>
+            <button 
+                type="button" 
+                (click)="logout()"
+                class="cursor-pointer rounded-md border border-gray-300 px-4 py-2 font-medium text-gray-900 hover:bg-gray-200"
+                >
+                    Sair
+                </button>
+        } @else {
+            <a routerLink="/login" class="font-medium text-gray-700 hover:text-gray-900">Entrar</a>
+            <a routerLink="/register" class="rounded-md bg-gray-900 px-4 py-2 font-medium text-white hover:bg-gray-800">Criar conta</a>
+        }
+    </nav>
+</header>
+
+<main class="mx-auto max-w-6xl p-8">
+    <router-outlet />
+</main>
